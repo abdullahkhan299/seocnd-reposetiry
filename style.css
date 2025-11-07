@@ -1,0 +1,91 @@
+.navbar{
+    padding: 1px;
+}
+.btn,.sortbtn{
+    background-color: #ff523b;
+    color: #fff;
+    transition: background-color 0.5s;
+}
+.btn:hover{
+    background-color: #563434;
+}
+.title{
+    text-align: center;
+    line-height: 60px;
+    color: #555;
+}
+.footer{
+    background-color: #000;
+    color: #8a8a8a;
+}
+.page-btn span{
+    display: inline-block;
+    border: 1px solid #ff523b;
+    line-height: 40px;
+    width: 30px;
+    height: 40px;
+    cursor: pointer;
+    text-align: center;
+}
+.small-container .col-3{
+   
+    cursor: pointer;
+    background-color: #f2f2f2;
+    margin-bottom: 50px;
+    margin: 6px;
+    min-width: 150px;
+    padding: 10px;
+    padding-left: 30px;
+    transition:transform 0.5s;
+      flex-basis:23%;
+     
+}
+.rating .bi{
+    color: orange;
+    font-size: 1rem;
+}
+.title::after{
+    background-color: #ff523b;
+    transform: translateX(-50px);
+}
+ .small-container .col-3:hover{
+    transform: translateY(-50px);
+}
+
+
+     .title {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .input_field {
+      margin-bottom: 15px;
+    }
+
+    .input_field input,
+    .input_field textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+     
+    }
+
+    .submitbtn {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .submitbtn input {
+      padding: 10px 20px;
+      background-color:#ff523b;
+      border: none;
+      color: white;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    #error_message {
+      color: red;
+      padding: 10px;
+      margin-bottom: 10px;
+    }

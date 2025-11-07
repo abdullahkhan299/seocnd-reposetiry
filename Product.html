@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookParadise Website  - All Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 50;
+      top: 20;
+      width: 40%;
+      height: 50%;
+      overflow: auto;   
+      background-color: rgba(0,0,0,0.5);
+      align-items: center;
+     
+    }
+
+    .modal.active {
+      display: block;
+    }
+
+    #overlay.active {
+      display: block;
+    }
+
+    #overlay {
+      position: fixed;
+      display: none;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 998;
+    }
+
+    .modal .single-item {
+      background: rgb(255, 248, 248);
+      margin: 10% auto;
+      padding: 20px;
+      max-width: 700px;
+    }
+
+    .close-modal {
+      float: right;
+      font-size: 24px;
+      border: none;
+      background: none;
+    
+    }
+
+    </style>
+</head>
+<body>
+    <div  class="header">
+      
+            <nav class="navbar navbar-expand-lg  bg-dark navbar-dark">
+  <div class="container">
+    <a class="navbar-brand text-danger fw-bold" href="#">BookParadise</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse " id="navbarNavDropdown">
+      <ul class="navbar-nav  ms-auto">
+        <li class="nav-item ">
+          <a class="nav-link " href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active"  aria-current="page" href="#">Products</a>
+        </li>
+        <li class="nav-item ">
+          <a class="nav-link" href="Aboutus.html">AboutUs</a>
+        </li>
+         <li class="nav-item ">
+          <a class="nav-link" href="Contact.html">ContactUs</a>
+        </li>
+       
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+        </div>
+    
+    <div class="featured mt-5">
+        <div class="small-container ">
+            <div class="row">
+                <div class="col-4">
+                <h3>All Products</h3>
+                </div>
+                
+                <div class="col-6 text-center">
+                <input type="text" id="search" onkeyup="filter()" placeholder="Search Here">
+            </div>
+            <div class="col-2 ">
+                <button onclick="sortList()" class="sortbtn rounded-pill " style="font-size: 15px;">SortByPrice</button>
+                </div>
+            </div>
+           
+           <div class="row mt-5" id="product-list">
+            <div class="col-3" data-target="#modal-1">
+                <img src="savedpics/product1.jpg" class="img-thumbnail" width="250px"  alt="">
+                <h4 class="product-name">HTML</h4>
+               <div class="rating ">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star"></i>
+                    <i class="bi bi-star"></i>
+                    <i class="bi bi-star"></i>
+                </div>
+                <p>$80</p>
+
+            </div>
+
+            <div class="col-3" data-target="#modal-2">
+                <img src="savedpics/product2.jpg" class="img-thumbnail" width="250px"  alt="">
+                <h4 class="product-name">CSS</h4>
+                 <div class="rating ">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-half"></i>
+                    <i class="bi bi-star"></i>
+                    <i class="bi bi-star"></i>
+                </div>
+                <p>$30</p>
+
+            </div>
+
+            <div class="col-3" data-target="#modal-3">
+                <img src="savedpics/product3.jpg" class="img-thumbnail" width="230px"  alt="">
+                <h4 class="product-name">JavaScript</h4>
+                <div class="rating">
+                    <div class="rating ">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-half"></i>
+                    <i class="bi bi-star-"></i>
+                    <i class="bi bi-star"></i>
+                </div>
+                </div>
+                <p>$80</p>
+
+            </div>
+
+            <div class="col-3" data-target="#modal-4">
+                <img src="savedpics/product4.jpg" class="img-thumbnail" width="220px"  alt="">
+                <h4 class="product-name">Learning Programing Language</h4>
+               <div class="rating ">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-half"></i>
+                </div>
+                <p>$55</p>
+
+            </div>
+            <div class="col-3" data-target="#modal-5">
+                <img src="savedpics/product5.jpg" class="img-thumbnail" width="250px"  alt="">
+                <h4 class="product-name">Angular</h4>
+                <div class="rating ">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-half"></i>
+                </div>
+                <p>$65</p>
+
+            </div><div class="col-3" data-target="#modal-6">
+                <img src="savedpics/product6.jpg" class="img-thumbnail" width="250px"  alt="">
+                <h4 class="product-name">Immproving Productivity</h4>
+                <div class="rating ">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                </div>
+                <p>$100</p>
+
+            </div>
+            <div class="col-3" data-target="#modal-7">
+                <img src="savedpics/product7.jpg" class="img-thumbnail" width="230px"  alt="">
+                <h4 class="product-name">Modern Programming</h4>
+                <div class="rating ">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                </div>
+                <p>$180</p>
+
+            </div>
+            <div class="col-3" data-target="#modal-8">
+                <img src="savedpics/product8.jpg" class="img-thumbnail" width="250px"  alt="">
+                <h4 class="product-name">Mindful Learning</h4>
+               <div class="rating ">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                </div>
+                <p>$200</p>
+            </div>
+        </div>
+        <div class="page-btn ">
+            <span>1</span>
+            <span>2</span>
+            <span>3</span>
+            <span>4</span>
+            <span>&#10137</span>
+        </div>
+    </div>
+</div>
+ </div>
+ <div class="modal" id="modal-1">
+    <div class="single-item">
+        <div class="small-container">
+            <div class="modal-header">
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="row">
+                <div class="col-2">
+                    <img src="savedpics/product1.jpg" width="100%" alt="">
+                </div>
+                <div class="col-md-6">
+                    <p>Home /Books</p>
+                    <h1>HTML</h1>
+                    <h4>Price:$80</h4>
+                    <h4>Quantity</h4>
+                    <select >
+                        <option >1</option>
+                        <option >2</option>
+                        <option >3</option>
+                        <option >4</option>
+                        <option >5</option>
+                    </select><br>
+                    <a href="" class="btn">Add TO Card</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal" id="modal-2">
+    <div class="single-item">
+        <div class="small-container">
+            <div class="modal-header">
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="row">
+                <div class="col-2">
+                    <img src="savedpics/product2.jpg" width="100%" alt="">
+                </div>
+                <div class="col-md-6">
+                    <p>Home /Books</p>
+                    <h1>CSS</h1>
+                    <h4>Price:$30</h4>
+                    <h4>Quantity</h4>
+                    <select >
+                        <option >1</option>
+                        <option >2</option>
+                        <option >3</option>
+                        <option >4</option>
+                        <option >5</option>
+                    </select><br>
+                    <a href="" class="btn">Add TO Card</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="modal-3">
+    <div class="single-item">
+        <div class="small-container">
+            <div class="modal-header">
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="row">
+                <div class="col-2">
+                    <img src="savedpics/product3.jpg" width="100%" alt="">
+                </div>
+                <div class="col-md-6">
+                    <p>Home /Books</p>
+                    <h1>JavaScript</h1>
+                    <h4>Price:$80</h4>
+                    <h4>Quantity</h4>
+                    <select >
+                        <option >1</option>
+                        <option >2</option>
+                        <option >3</option>
+                        <option >4</option>
+                        <option >5</option>
+                    </select><br>
+                    <a href="" class="btn">Add TO Card</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="modal-4">
+    <div class="single-item">
+        <div class="small-container">
+            <div class="modal-header">
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <img src="savedpics/product4.jpg" width="100%" alt="">
+                </div>
+                <div class="col-2">
+                    <p>Home /Books</p>
+                    <h1>Learning Programing Language</h1>
+                    <h4>Price:$55</h4>
+                    <h4>Quantity:</h4>
+                    <select >
+                        <option >1</option>
+                        <option >2</option>
+                        <option >3</option>
+                        <option >4</option>
+                        <option >5</option>
+                    </select><br>
+                    <a href="" class="btn">Add TO Card</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="modal-5">
+    <div class="single-item">
+        <div class="small-container">
+            <div class="modal-header">
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="row">
+                <div class="col-2">
+                    <img src="savedpics/product5.jpg" width="100%" alt="">
+                </div>
+                <div class="col-md-6">
+                    <p>Home /Books</p>
+                    <h1>Angular</h1>
+                    <h4>Price:$65</h4>
+                    <h4>Quantity</h4>
+                    <select >
+                        <option >1</option>
+                        <option >2</option>
+                        <option >3</option>
+                        <option >4</option>
+                        <option >5</option>
+                    </select><br>
+                    <a href="" class="btn">Add TO Card</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="modal-6">
+    <div class="single-item">
+        <div class="small-container">
+            <div class="modal-header">
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="row">
+                <div class="col-2">
+                    <img src="savedpics/product6.jpg" width="100%" alt="">
+                </div>
+                <div class="col-md-6">
+                    <p>Home /Books</p>
+                    <h1>Immproving Productivity</h1>
+                    <h4>Price:$100</h4>
+                    <h4>Quantity</h4>
+                    <select >
+                        <option >1</option>
+                        <option >2</option>
+                        <option >3</option>
+                        <option >4</option>
+                        <option >5</option>
+                    </select><br>
+                    <a href="" class="btn">Add TO Card</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="modal-7">
+    <div class="single-item">
+        <div class="small-container">
+            <div class="modal-header">
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="row">
+                <div class="col-2">
+                    <img src="savedpics/product7.jpg" width="100%" alt="">
+                </div>
+                <div class="col-md-6">
+                    <p>Home /Books</p>
+                    <h1>Modern Programming</h1>
+                    <h4>Price:$180</h4>
+                    <h4>Quantity</h4>
+                    <select >
+                        <option >1</option>
+                        <option >2</option>
+                        <option >3</option>
+                        <option >4</option>
+                        <option >5</option>
+                    </select><br>
+                    <a href="" class="btn">Add TO Card</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="modal-8">
+    <div class="single-item">
+        <div class="small-container">
+            <div class="modal-header">
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="row">
+                <div class="col-2">
+                    <img src="savedpics/product8.jpg" width="100%" alt="">
+                </div>
+                <div class="col-md-6">
+                    <p>Home /Books</p>
+                    <h1>Mindful Learning</h1>
+                    <h4>Price:$200</h4>
+                    <h4>Quantity</h4>
+                    <select >
+                        <option >1</option>
+                        <option >2</option>
+                        <option >3</option>
+                        <option >4</option>
+                        <option >5</option>
+                    </select><br>
+                    <a href="" class="btn">Add TO Card</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="overlay"></div>
+ <div class="footer mt-5">
+    <div class="row">
+        <div class="col-3  mt-5">
+            <a href="index.html" class="text-white text-decoration-none" >BookParadise</a>
+        </div>
+        <div class="col-6 text-center  mt-5">
+            <a href="index.html" class="text-white text-decoration-none ">BookParadise</a>
+            <p>You One Stop Shop  for all your book requirment</p>
+        </div>
+        <div class="col-3 " >
+            <h3>Follow Us</h3>
+            <ul>
+            <li>Youtube</li>
+            <li>Facebook</li>
+            <li>Instagram</li>
+            </ul>
+        </div>
+    </div>
+    <hr>
+    <p class="copyright text-center">copyright 2025 - BookParadise</p>
+</div>
+        
+  
+<script>
+   function filter() {
+    const input = document.getElementById('search').value.toLowerCase();
+    const products = document.querySelectorAll('#product-list .col-3');
+
+    products.forEach(product => {
+        const name = product.querySelector('.product-name').innerText.toLowerCase();
+        product.style.display = name.includes(input) ? '' : 'none';
+    });}
+    function sortList() {
+    const list = document.getElementById('product-list');
+    const products = Array.from(list.getElementsByClassName('col-3'));
+
+    products.sort((a, b) => {
+        const priceA = parseFloat(a.querySelector('p').innerText.replace('$', ''));
+        const priceB = parseFloat(b.querySelector('p').innerText.replace('$', ''));
+        return priceA - priceB;
+    });
+
+    products.forEach(product => list.appendChild(product));
+}
+document.querySelectorAll('[data-target]').forEach(item => {
+    item.addEventListener('click', () => {
+        const modalId = item.getAttribute('data-target');
+        document.querySelector(modalId).classList.add('active');
+        document.getElementById('overlay').classList.add('active');
+    });
+});
+
+document.querySelectorAll('.close-modal').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+        document.getElementById('overlay').classList.remove('active');
+    });
+});
+</script>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+ 
+</html>
